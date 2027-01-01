@@ -334,6 +334,53 @@
   .f-spacer { flex: 1; min-width: 8px; }
   .queue-info { font-size: 12.5px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
 
+  /* Sprint Quick-Launch Bar */
+  .sprint-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 14px;
+    display: flex; align-items: center; gap: 7px;
+    overflow-x: auto; max-width: 100%;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .sprint-bar::-webkit-scrollbar { display: none; }
+  .sprint-bar[hidden] { display: none; }
+  .sprint-bar-lbl {
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+    white-space: nowrap; flex-shrink: 0; margin-right: 2px;
+  }
+  .sprint-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: all .15s;
+  }
+  .sprint-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .sprint-chip[aria-pressed="true"] {
+    background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+  }
+  .sprint-chip .sp-cnt {
+    font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 9%, transparent);
+  }
+  .sprint-chip[aria-pressed="true"] .sp-cnt {
+    background: rgba(255,255,255,.22); color: var(--on-accent);
+  }
+  .sprint-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px; margin-top: 10px;
+  }
+  .sprint-card-btn {
+    text-align: left; padding: 12px 13px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    display: flex; flex-direction: column; gap: 5px; cursor: pointer; transition: all .15s;
+  }
+  .sprint-card-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .sprint-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+  .sprint-card-title { font-size: 14px; font-weight: 800; }
+  .sprint-card-stat { font-size: 11.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .sprint-card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
   /* Focus Lock Banner */
   .lock-banner {
     background: var(--accent-tint);
@@ -1272,9 +1319,12 @@
   </div>
 </section>
 
+<section class="sprint-bar" id="sprintBar" aria-label="考前专题一键专刷" hidden></section>
+
 <div class="lock-banner" id="lockBanner" hidden>
   <span id="lockBannerText"></span>
   <div class="lock-actions">
+    <button type="button" class="lock-exit" id="btnLockUnmastered" hidden>🎯 只看未斩杀</button>
     <button type="button" class="lock-exit" id="btnBackToGuide" hidden>← 返回知识精讲</button>
     <button type="button" class="lock-exit" id="btnExitLock">退出锁定 · 返回常规队列</button>
   </div>
@@ -1445,7 +1495,7 @@
 })();
 </script>
 <script>window.__WORKBENCH_SPLIT_MODE__ = true;</script>
-<script type="application/json" id="workbench-data">{"meta":{"courses":{"os":{"name":"操作系统","subtitle":"张春元老师 · 学习通 428 题 + PPT 常规期末 110 题（共 538 题 · 另 12 道 PPT 考研题默认隐藏）","chapters":[{"num":1,"label":"第1章 操作系统引论","tier":"T3","tierLabel":"基础高频"},{"num":2,"label":"第2章 进程的描述与控制","tier":"T3","tierLabel":"基础高频"},{"num":3,"label":"第3章 进程同步与死锁","tier":"T1","tierLabel":"🥇 全书第1重点"},{"num":4,"label":"第4章 处理机调度","tier":"T2","tierLabel":"必考计算大题"},{"num":5,"label":"第5章 存储器管理","tier":"T2","tierLabel":"必考计算大题"},{"num":6,"label":"第6章 虚拟存储器","tier":"T1","tierLabel":"🥈 全书第2重点"},{"num":7,"label":"第7章 输入/输出系统","tier":"T2","tierLabel":"必考18分大题"},{"num":8,"label":"第8章 文件管理","tier":"T2","tierLabel":"必考访盘与链接"},{"num":9,"label":"第9章 磁盘存储器管理","tier":"T2","tierLabel":"必考位示图与混合索引"}],"sources":[{"id":"all","label":"全部来源 (550)"},{"id":"xt","label":"学习通必做 (428)"},{"id":"ppt_core","label":"PPT核心 (110)"},{"id":"ppt_think","label":"PPT课堂思考 (30)"},{"id":"ppt_ex","label":"PPT常规练习 (48)"},{"id":"ppt_calc","label":"PPT计算例题 (32)"},{"id":"ppt_opt","label":"PPT考研题·不要求 (12)"}],"totalQs":550},"ca":{"name":"计算机系统结构","subtitle":"1–12 章官方考纲 · 学习通 150 题 + 期中真题 31 题（共 181 题 · 51 知识块）","chapters":[{"num":0,"label":"期中测试真题 (31题)","tier":"T1","tierLabel":"🔥🔥 真题标杆"},{"num":1,"label":"第1章 基础知识","tier":"T2","tierLabel":"🔥 核心必考"},{"num":2,"label":"第2章 指令系统","tier":"T2","tierLabel":"🔥 核心必考"},{"num":3,"label":"第3章 流水线技术","tier":"T1","tierLabel":"🔥🔥 超级核心"},{"num":4,"label":"第4章 向量处理机","tier":"T3","tierLabel":"⚡ 中高频客观"},{"num":5,"label":"第5–6章 指令级并行","tier":"T2","tierLabel":"🔥 核心必考"},{"num":7,"label":"第7章 存储系统","tier":"T1","tierLabel":"🔥🔥 超级核心"},{"num":8,"label":"第8章 输入输出系统","tier":"T2","tierLabel":"🔥 核心必考"},{"num":9,"label":"第9章 互连网络","tier":"T2","tierLabel":"🔥 核心必考"},{"num":10,"label":"第10章 多处理机","tier":"T2","tierLabel":"🔥 核心减负"},{"num":11,"label":"第11章 多核架构","tier":"T3","tierLabel":"⚡ 考前半章"},{"num":12,"label":"第12章 机群系统","tier":"T3","tierLabel":"📖 轻度了解"},{"num":13,"label":"考前1小时速查","tier":"T1","tierLabel":"🏁 必背公式与简答"}],"sources":[{"id":"all","label":"全部来源 (181)"},{"id":"xt","label":"学习通练习 (150)"},{"id":"midterm","label":"期中真题 (31)"}],"totalQs":181}}},"questions":[],"knowledge":[],"guides":[]}</script>
+<script type="application/json" id="workbench-data">{"meta":{"courses":{"os":{"name":"操作系统","subtitle":"张春元老师 · 学习通 428 题 + PPT 常规期末 110 题（共 538 题 · 另 12 道 PPT 考研题默认隐藏）","chapters":[{"num":1,"label":"第1章 操作系统引论","tier":"T3","tierLabel":"基础高频"},{"num":2,"label":"第2章 进程的描述与控制","tier":"T3","tierLabel":"基础高频"},{"num":3,"label":"第3章 进程同步与死锁","tier":"T1","tierLabel":"🥇 全书第1重点"},{"num":4,"label":"第4章 处理机调度","tier":"T2","tierLabel":"必考计算大题"},{"num":5,"label":"第5章 存储器管理","tier":"T2","tierLabel":"必考计算大题"},{"num":6,"label":"第6章 虚拟存储器","tier":"T1","tierLabel":"🥈 全书第2重点"},{"num":7,"label":"第7章 输入/输出系统","tier":"T2","tierLabel":"必考18分大题"},{"num":8,"label":"第8章 文件管理","tier":"T2","tierLabel":"必考访盘与链接"},{"num":9,"label":"第9章 磁盘存储器管理","tier":"T2","tierLabel":"必考位示图与混合索引"}],"sources":[{"id":"all","label":"全部来源 (550)"},{"id":"xt","label":"学习通必做 (428)"},{"id":"ppt_core","label":"PPT核心 (110)"},{"id":"ppt_think","label":"PPT课堂思考 (30)"},{"id":"ppt_ex","label":"PPT常规练习 (48)"},{"id":"ppt_calc","label":"PPT计算例题 (32)"},{"id":"ppt_opt","label":"PPT考研题·不要求 (12)"}],"sprints":[{"id":"os-cls12","label":"🔥 12道课堂大题","desc":"严格按 12-23 复习课顺序（含 Ch8 #56 更正版与博物馆 PV 模板）","ids":["os-xt-9-36","os-xt-9-37","os-xt-8-56","os-xt-7-49","os-xt-5-33","os-xt-5-35","os-xt-6-46","os-xt-6-47","os-xt-6-48","os-xt-4-48","os-xt-4-50","os-xt-3-23","os-ppt-3-27"]},{"id":"os-big18","label":"🧮 5大综合题扩展池","desc":"12 道课堂大题 + 位示图/磁盘/HRRN/经典 PV（吃透 40 分大题）","ids":["os-xt-9-36","os-xt-9-37","os-xt-8-56","os-xt-7-49","os-xt-5-33","os-xt-5-35","os-xt-6-46","os-xt-6-47","os-xt-6-48","os-xt-4-48","os-xt-4-50","os-xt-3-23","os-ppt-3-27","os-xt-9-35","os-xt-7-48","os-xt-4-49","os-xt-3-28","os-xt-3-38"]},{"id":"os-single-hot","label":"🎯 重点单选","desc":"精准命中官方《优先考查重点》的学习通单选（对标 40 分单选）","ids":["os-xt-1-2","os-xt-1-3","os-xt-1-4","os-xt-1-5","os-xt-1-6","os-xt-1-8","os-xt-1-9","os-xt-1-10","os-xt-1-11","os-xt-1-12","os-xt-1-14","os-xt-1-15","os-xt-2-2","os-xt-2-3","os-xt-2-5","os-xt-2-6","os-xt-2-7","os-xt-2-8","os-xt-2-9","os-xt-2-10","os-xt-2-14","os-xt-2-15","os-xt-3-1","os-xt-3-2","os-xt-3-4","os-xt-3-5","os-xt-3-6","os-xt-3-7","os-xt-3-8","os-xt-3-10","os-xt-3-11","os-xt-3-12","os-xt-3-14","os-xt-3-15","os-xt-3-16","os-xt-3-17","os-xt-3-18","os-xt-3-20","os-xt-4-1","os-xt-4-2","os-xt-4-3","os-xt-4-4","os-xt-4-6","os-xt-4-7","os-xt-4-8","os-xt-4-9","os-xt-4-10","os-xt-4-12","os-xt-4-13","os-xt-4-14","os-xt-4-15","os-xt-4-17","os-xt-4-19","os-xt-4-20","os-xt-4-21","os-xt-4-22","os-xt-4-23","os-xt-4-24","os-xt-4-25","os-xt-5-12","os-xt-5-14","os-xt-5-17","os-xt-5-18","os-xt-5-19","os-xt-5-20","os-xt-6-2","os-xt-6-3","os-xt-6-5","os-xt-6-6","os-xt-6-7","os-xt-6-9","os-xt-6-10","os-xt-6-12","os-xt-6-13","os-xt-6-14","os-xt-6-15","os-xt-6-16","os-xt-6-17","os-xt-6-19","os-xt-6-20","os-xt-6-21","os-xt-6-22","os-xt-6-23","os-xt-6-24","os-xt-6-25","os-xt-6-26","os-xt-6-27","os-xt-6-29","os-xt-6-30","os-xt-6-31","os-xt-7-1","os-xt-7-2","os-xt-7-4","os-xt-7-5","os-xt-7-6","os-xt-7-7","os-xt-7-8","os-xt-7-9","os-xt-7-10","os-xt-7-12","os-xt-7-14","os-xt-7-15","os-xt-7-16","os-xt-8-3","os-xt-8-4","os-xt-8-8","os-xt-8-9","os-xt-8-10","os-xt-8-11","os-xt-8-12","os-xt-8-13","os-xt-8-18","os-xt-8-21","os-xt-8-22","os-xt-8-23","os-xt-8-25","os-xt-8-26","os-xt-8-27","os-xt-8-28","os-xt-8-29","os-xt-8-30","os-xt-8-31","os-xt-8-33","os-xt-9-13","os-xt-9-15","os-xt-9-17","os-xt-9-24"]},{"id":"os-blank-all","label":"✍️ 必做填空","desc":"9 套学习通必做填空全集（对标 10 分填空原题直出）","ids":["os-xt-1-17","os-xt-1-18","os-xt-1-19","os-xt-1-20","os-xt-1-21","os-xt-1-22","os-xt-1-23","os-xt-1-24","os-xt-1-25","os-xt-1-26","os-xt-1-27","os-xt-1-28","os-xt-1-29","os-xt-2-19","os-xt-2-20","os-xt-2-21","os-xt-2-22","os-xt-2-23","os-xt-2-24","os-xt-2-25","os-xt-2-26","os-xt-2-27","os-xt-2-28","os-xt-2-29","os-xt-2-30","os-xt-2-31","os-xt-2-32","os-xt-2-33","os-xt-2-34","os-xt-2-35","os-xt-3-22","os-xt-3-23","os-xt-3-24","os-xt-3-25","os-xt-3-26","os-xt-3-27","os-xt-3-28","os-xt-3-29","os-xt-3-30","os-xt-3-31","os-xt-3-32","os-xt-3-33","os-xt-3-34","os-xt-3-35","os-xt-3-36","os-xt-3-37","os-xt-3-38","os-xt-3-39","os-xt-3-40","os-xt-3-41","os-xt-3-42","os-xt-4-27","os-xt-4-28","os-xt-4-29","os-xt-4-30","os-xt-4-31","os-xt-4-32","os-xt-4-33","os-xt-4-34","os-xt-4-35","os-xt-5-1","os-xt-5-2","os-xt-5-3","os-xt-5-4","os-xt-5-5","os-xt-5-6","os-xt-5-7","os-xt-5-8","os-xt-5-9","os-xt-5-10","os-xt-5-11","os-xt-6-32","os-xt-6-33","os-xt-6-34","os-xt-6-35","os-xt-6-36","os-xt-6-37","os-xt-6-38","os-xt-7-18","os-xt-7-19","os-xt-7-20","os-xt-7-21","os-xt-7-22","os-xt-7-23","os-xt-7-24","os-xt-7-25","os-xt-7-26","os-xt-7-27","os-xt-7-28","os-xt-7-29","os-xt-7-30","os-xt-7-31","os-xt-7-32","os-xt-8-34","os-xt-8-35","os-xt-8-36","os-xt-8-37","os-xt-8-38","os-xt-8-39","os-xt-8-40","os-xt-8-41","os-xt-8-42","os-xt-8-43","os-xt-8-44","os-xt-8-45","os-xt-9-25","os-xt-9-26","os-xt-9-27","os-xt-9-28","os-xt-9-29","os-xt-9-30","os-xt-9-31","os-xt-9-32","os-xt-9-33","os-xt-9-34"]},{"id":"os-judge-all","label":"✅ 必做判断","desc":"9 套学习通必做判断全集（对标 10 分判断原题直出）","ids":["os-xt-1-30","os-xt-1-31","os-xt-1-32","os-xt-1-33","os-xt-1-34","os-xt-1-35","os-xt-1-36","os-xt-1-37","os-xt-1-38","os-xt-1-39","os-xt-1-40","os-xt-2-36","os-xt-2-37","os-xt-2-38","os-xt-2-39","os-xt-2-40","os-xt-2-41","os-xt-2-42","os-xt-2-43","os-xt-2-44","os-xt-2-45","os-xt-2-46","os-xt-2-47","os-xt-2-48","os-xt-2-49","os-xt-2-50","os-xt-3-43","os-xt-3-44","os-xt-3-45","os-xt-3-46","os-xt-3-47","os-xt-3-48","os-xt-3-49","os-xt-3-50","os-xt-3-51","os-xt-3-52","os-xt-3-53","os-xt-3-54","os-xt-3-55","os-xt-3-56","os-xt-3-57","os-xt-3-58","os-xt-4-36","os-xt-4-37","os-xt-4-38","os-xt-4-39","os-xt-4-40","os-xt-4-41","os-xt-4-42","os-xt-4-43","os-xt-4-44","os-xt-4-45","os-xt-4-46","os-xt-4-47","os-xt-5-22","os-xt-5-23","os-xt-5-24","os-xt-5-25","os-xt-5-26","os-xt-5-27","os-xt-5-28","os-xt-5-29","os-xt-5-30","os-xt-5-31","os-xt-5-32","os-xt-6-39","os-xt-6-40","os-xt-6-41","os-xt-6-42","os-xt-6-43","os-xt-6-44","os-xt-7-33","os-xt-7-34","os-xt-7-35","os-xt-7-36","os-xt-7-37","os-xt-7-38","os-xt-7-39","os-xt-7-40","os-xt-7-41","os-xt-7-42","os-xt-7-43","os-xt-7-44","os-xt-7-45","os-xt-7-46","os-xt-7-47","os-xt-8-46","os-xt-8-47","os-xt-8-48","os-xt-8-49","os-xt-8-50","os-xt-8-51","os-xt-8-52","os-xt-8-53","os-xt-8-54","os-xt-8-55","os-xt-9-1","os-xt-9-2","os-xt-9-3","os-xt-9-4","os-xt-9-5","os-xt-9-6","os-xt-9-7","os-xt-9-8","os-xt-9-9","os-xt-9-10","os-xt-9-11","os-xt-9-12"]},{"id":"os-obj-hot","label":"🌟 官方重点全客观","desc":"命中后两张图重点的全部学习通单选+填空+判断（踢掉边缘题）","ids":["os-xt-1-2","os-xt-1-3","os-xt-1-4","os-xt-1-5","os-xt-1-6","os-xt-1-8","os-xt-1-9","os-xt-1-10","os-xt-1-11","os-xt-1-12","os-xt-1-14","os-xt-1-15","os-xt-1-17","os-xt-1-19","os-xt-1-20","os-xt-1-22","os-xt-1-23","os-xt-1-24","os-xt-1-25","os-xt-1-26","os-xt-1-27","os-xt-1-28","os-xt-1-31","os-xt-1-32","os-xt-1-33","os-xt-1-34","os-xt-1-35","os-xt-1-36","os-xt-1-37","os-xt-1-39","os-xt-2-2","os-xt-2-3","os-xt-2-5","os-xt-2-6","os-xt-2-7","os-xt-2-8","os-xt-2-9","os-xt-2-10","os-xt-2-14","os-xt-2-15","os-xt-2-19","os-xt-2-20","os-xt-2-21","os-xt-2-22","os-xt-2-23","os-xt-2-24","os-xt-2-25","os-xt-2-26","os-xt-2-29","os-xt-2-30","os-xt-2-31","os-xt-2-32","os-xt-2-33","os-xt-2-34","os-xt-2-35","os-xt-2-36","os-xt-2-37","os-xt-2-39","os-xt-2-42","os-xt-2-43","os-xt-2-44","os-xt-2-45","os-xt-2-46","os-xt-2-47","os-xt-2-48","os-xt-2-49","os-xt-2-50","os-xt-3-1","os-xt-3-2","os-xt-3-4","os-xt-3-5","os-xt-3-6","os-xt-3-7","os-xt-3-8","os-xt-3-10","os-xt-3-11","os-xt-3-12","os-xt-3-14","os-xt-3-15","os-xt-3-16","os-xt-3-17","os-xt-3-18","os-xt-3-20","os-xt-3-22","os-xt-3-23","os-xt-3-24","os-xt-3-26","os-xt-3-27","os-xt-3-28","os-xt-3-29","os-xt-3-30","os-xt-3-31","os-xt-3-32","os-xt-3-33","os-xt-3-34","os-xt-3-35","os-xt-3-36","os-xt-3-38","os-xt-3-39","os-xt-3-41","os-xt-3-43","os-xt-3-44","os-xt-3-45","os-xt-3-47","os-xt-3-48","os-xt-3-49","os-xt-3-50","os-xt-3-52","os-xt-3-53","os-xt-3-54","os-xt-3-55","os-xt-3-56","os-xt-3-57","os-xt-4-1","os-xt-4-2","os-xt-4-3","os-xt-4-4","os-xt-4-6","os-xt-4-7","os-xt-4-8","os-xt-4-9","os-xt-4-10","os-xt-4-12","os-xt-4-13","os-xt-4-14","os-xt-4-15","os-xt-4-17","os-xt-4-19","os-xt-4-20","os-xt-4-21","os-xt-4-22","os-xt-4-23","os-xt-4-24","os-xt-4-25","os-xt-4-27","os-xt-4-28","os-xt-4-29","os-xt-4-30","os-xt-4-31","os-xt-4-32","os-xt-4-33","os-xt-4-34","os-xt-4-35","os-xt-4-36","os-xt-4-38","os-xt-4-39","os-xt-4-40","os-xt-4-41","os-xt-4-42","os-xt-4-43","os-xt-4-44","os-xt-4-45","os-xt-4-46","os-xt-4-47","os-xt-5-1","os-xt-5-3","os-xt-5-4","os-xt-5-5","os-xt-5-6","os-xt-5-8","os-xt-5-9","os-xt-5-10","os-xt-5-11","os-xt-5-12","os-xt-5-14","os-xt-5-17","os-xt-5-18","os-xt-5-19","os-xt-5-20","os-xt-5-22","os-xt-5-23","os-xt-5-24","os-xt-5-25","os-xt-5-26","os-xt-5-28","os-xt-5-29","os-xt-5-31","os-xt-5-32","os-xt-6-2","os-xt-6-3","os-xt-6-5","os-xt-6-6","os-xt-6-7","os-xt-6-9","os-xt-6-10","os-xt-6-12","os-xt-6-13","os-xt-6-14","os-xt-6-15","os-xt-6-16","os-xt-6-17","os-xt-6-19","os-xt-6-20","os-xt-6-21","os-xt-6-22","os-xt-6-23","os-xt-6-24","os-xt-6-25","os-xt-6-26","os-xt-6-27","os-xt-6-29","os-xt-6-30","os-xt-6-31","os-xt-6-32","os-xt-6-33","os-xt-6-35","os-xt-6-36","os-xt-6-37","os-xt-6-38","os-xt-6-40","os-xt-6-41","os-xt-6-42","os-xt-6-43","os-xt-6-44","os-xt-7-1","os-xt-7-2","os-xt-7-4","os-xt-7-5","os-xt-7-6","os-xt-7-7","os-xt-7-8","os-xt-7-9","os-xt-7-10","os-xt-7-12","os-xt-7-14","os-xt-7-15","os-xt-7-16","os-xt-7-18","os-xt-7-19","os-xt-7-20","os-xt-7-21","os-xt-7-22","os-xt-7-23","os-xt-7-24","os-xt-7-25","os-xt-7-26","os-xt-7-28","os-xt-7-29","os-xt-7-30","os-xt-7-31","os-xt-7-32","os-xt-7-34","os-xt-7-35","os-xt-7-36","os-xt-7-37","os-xt-7-38","os-xt-7-39","os-xt-7-41","os-xt-7-42","os-xt-7-43","os-xt-7-44","os-xt-7-45","os-xt-7-46","os-xt-7-47","os-xt-8-3","os-xt-8-4","os-xt-8-8","os-xt-8-9","os-xt-8-10","os-xt-8-11","os-xt-8-12","os-xt-8-13","os-xt-8-18","os-xt-8-21","os-xt-8-22","os-xt-8-23","os-xt-8-25","os-xt-8-26","os-xt-8-27","os-xt-8-28","os-xt-8-29","os-xt-8-30","os-xt-8-31","os-xt-8-33","os-xt-8-34","os-xt-8-35","os-xt-8-36","os-xt-8-37","os-xt-8-38","os-xt-8-40","os-xt-8-41","os-xt-8-42","os-xt-8-45","os-xt-8-47","os-xt-8-48","os-xt-8-49","os-xt-8-50","os-xt-8-51","os-xt-8-52","os-xt-8-55","os-xt-9-1","os-xt-9-2","os-xt-9-3","os-xt-9-4","os-xt-9-5","os-xt-9-6","os-xt-9-7","os-xt-9-8","os-xt-9-10","os-xt-9-11","os-xt-9-12","os-xt-9-13","os-xt-9-15","os-xt-9-17","os-xt-9-24","os-xt-9-25","os-xt-9-26","os-xt-9-27","os-xt-9-34"]}],"totalQs":550},"ca":{"name":"计算机系统结构","subtitle":"1–12 章官方考纲 · 学习通 150 题 + 期中真题 31 题（共 181 题 · 51 知识块）","chapters":[{"num":0,"label":"期中测试真题 (31题)","tier":"T1","tierLabel":"🔥🔥 真题标杆"},{"num":1,"label":"第1章 基础知识","tier":"T2","tierLabel":"🔥 核心必考"},{"num":2,"label":"第2章 指令系统","tier":"T2","tierLabel":"🔥 核心必考"},{"num":3,"label":"第3章 流水线技术","tier":"T1","tierLabel":"🔥🔥 超级核心"},{"num":4,"label":"第4章 向量处理机","tier":"T3","tierLabel":"⚡ 中高频客观"},{"num":5,"label":"第5–6章 指令级并行","tier":"T2","tierLabel":"🔥 核心必考"},{"num":7,"label":"第7章 存储系统","tier":"T1","tierLabel":"🔥🔥 超级核心"},{"num":8,"label":"第8章 输入输出系统","tier":"T2","tierLabel":"🔥 核心必考"},{"num":9,"label":"第9章 互连网络","tier":"T2","tierLabel":"🔥 核心必考"},{"num":10,"label":"第10章 多处理机","tier":"T2","tierLabel":"🔥 核心减负"},{"num":11,"label":"第11章 多核架构","tier":"T3","tierLabel":"⚡ 考前半章"},{"num":12,"label":"第12章 机群系统","tier":"T3","tierLabel":"📖 轻度了解"},{"num":13,"label":"考前1小时速查","tier":"T1","tierLabel":"🏁 必背公式与简答"}],"sources":[{"id":"all","label":"全部来源 (181)"},{"id":"xt","label":"学习通练习 (150)"},{"id":"midterm","label":"期中真题 (31)"}],"sprints":[{"id":"ca-midterm","label":"🔥 期中真题标杆","desc":"2026-2027 完整期中真题（100 分完整卷）","ids":["ca-mid-1","ca-mid-2","ca-mid-3","ca-mid-4","ca-mid-5","ca-mid-6","ca-mid-7","ca-mid-8","ca-mid-9","ca-mid-10","ca-mid-11","ca-mid-12","ca-mid-13","ca-mid-14","ca-mid-15","ca-mid-16","ca-mid-17","ca-mid-18","ca-mid-19","ca-mid-20","ca-mid-21","ca-mid-22","ca-mid-23","ca-mid-24","ca-mid-25","ca-mid-26","ca-mid-27","ca-mid-28","ca-mid-29","ca-mid-30","ca-mid-31"]},{"id":"ca-calc-short","label":"🧮 核心计算与简答","desc":"全书 6 道计算 + 7 道简答核心母题","ids":["ca-xt-3-11","ca-xt-3-12","ca-xt-5-20","ca-xt-7-5","ca-xt-7-19","ca-xt-7-20","ca-xt-8-19","ca-mid-26","ca-mid-27","ca-mid-28","ca-mid-29","ca-mid-30","ca-mid-31"]},{"id":"ca-single","label":"🎯 核心单选","desc":"全书非不考单选题全集","ids":["ca-xt-1-1","ca-xt-1-2","ca-xt-1-3","ca-xt-1-4","ca-xt-1-5","ca-xt-2-1","ca-xt-2-2","ca-xt-2-3","ca-xt-2-4","ca-xt-2-5","ca-xt-3-1","ca-xt-3-2","ca-xt-3-3","ca-xt-3-4","ca-xt-3-5","ca-xt-4-1","ca-xt-4-2","ca-xt-4-3","ca-xt-4-4","ca-xt-4-5","ca-xt-5-1","ca-xt-5-2","ca-xt-5-3","ca-xt-5-4","ca-xt-5-5","ca-xt-5-11","ca-xt-5-12","ca-xt-5-13","ca-xt-5-14","ca-xt-5-16","ca-xt-5-17","ca-xt-5-18","ca-xt-7-1","ca-xt-7-2","ca-xt-7-3","ca-xt-7-4","ca-xt-7-6","ca-xt-7-7","ca-xt-7-8","ca-xt-7-9","ca-xt-7-10","ca-xt-7-11","ca-xt-7-12","ca-xt-7-13","ca-xt-7-14","ca-xt-7-15","ca-xt-8-1","ca-xt-8-2","ca-xt-8-3","ca-xt-8-4","ca-xt-8-5","ca-xt-8-6","ca-xt-8-7","ca-xt-8-8","ca-xt-8-11","ca-xt-8-12","ca-xt-8-13","ca-xt-8-14","ca-xt-8-15","ca-xt-8-16","ca-xt-8-17","ca-xt-8-18","ca-xt-9-1","ca-xt-9-2","ca-xt-9-3","ca-xt-9-4","ca-xt-9-5","ca-xt-9-6","ca-xt-9-7","ca-xt-9-14","ca-xt-9-15","ca-xt-9-16","ca-xt-9-17","ca-xt-9-18","ca-xt-9-19","ca-xt-9-20","ca-xt-10-1","ca-xt-10-2","ca-xt-10-3","ca-xt-10-4","ca-xt-10-7","ca-xt-10-8","ca-xt-10-12","ca-xt-10-13","ca-xt-10-14","ca-xt-10-15","ca-xt-10-16","ca-xt-10-17","ca-xt-10-18","ca-mid-1","ca-mid-2","ca-mid-3","ca-mid-4","ca-mid-5","ca-mid-6","ca-mid-7","ca-mid-8","ca-mid-9","ca-mid-10","ca-mid-11","ca-mid-12","ca-mid-13","ca-mid-14","ca-mid-15","ca-mid-16","ca-mid-17","ca-mid-18","ca-mid-19","ca-mid-20"]},{"id":"ca-blank","label":"✍️ 核心填空","desc":"全书非不考填空题全集","ids":["ca-xt-1-6","ca-xt-1-7","ca-xt-1-8","ca-xt-1-9","ca-xt-1-10","ca-xt-2-6","ca-xt-2-7","ca-xt-2-8","ca-xt-2-9","ca-xt-2-10","ca-xt-3-6","ca-xt-3-7","ca-xt-3-8","ca-xt-3-9","ca-xt-3-10","ca-xt-4-6","ca-xt-4-7","ca-xt-4-8","ca-xt-4-9","ca-xt-4-10","ca-xt-5-6","ca-xt-5-7","ca-xt-5-8","ca-xt-5-9","ca-xt-5-10","ca-xt-7-16","ca-xt-7-17","ca-xt-7-18","ca-xt-8-9","ca-xt-8-10","ca-xt-8-20","ca-xt-8-21","ca-xt-8-22","ca-xt-8-23","ca-xt-8-24","ca-xt-9-8","ca-xt-9-9","ca-xt-9-10","ca-xt-9-11","ca-xt-9-12","ca-xt-9-13","ca-xt-9-21","ca-xt-9-22","ca-xt-9-23","ca-xt-10-9","ca-xt-10-10","ca-xt-10-11","ca-xt-10-19","ca-xt-10-20","ca-xt-10-21","ca-mid-21","ca-mid-22","ca-mid-23","ca-mid-24","ca-mid-25"]},{"id":"ca-ch1378","label":"⚡ 1/3/7/8章重点池","desc":"期末三大计算章（Ch1/3/7）+ I/O 通道高频题","ids":["ca-xt-1-1","ca-xt-1-2","ca-xt-1-3","ca-xt-1-4","ca-xt-1-5","ca-xt-1-6","ca-xt-1-7","ca-xt-1-8","ca-xt-1-9","ca-xt-1-10","ca-xt-3-1","ca-xt-3-2","ca-xt-3-3","ca-xt-3-4","ca-xt-3-5","ca-xt-3-6","ca-xt-3-7","ca-xt-3-8","ca-xt-3-9","ca-xt-3-10","ca-xt-3-11","ca-xt-3-12","ca-xt-7-1","ca-xt-7-2","ca-xt-7-3","ca-xt-7-4","ca-xt-7-5","ca-xt-7-6","ca-xt-7-7","ca-xt-7-8","ca-xt-7-9","ca-xt-7-10","ca-xt-7-11","ca-xt-7-12","ca-xt-7-13","ca-xt-7-14","ca-xt-7-15","ca-xt-7-16","ca-xt-7-17","ca-xt-7-18","ca-xt-7-19","ca-xt-7-20","ca-xt-8-1","ca-xt-8-2","ca-xt-8-3","ca-xt-8-4","ca-xt-8-5","ca-xt-8-6","ca-xt-8-7","ca-xt-8-8","ca-xt-8-9","ca-xt-8-10","ca-xt-8-11","ca-xt-8-12","ca-xt-8-13","ca-xt-8-14","ca-xt-8-15","ca-xt-8-16","ca-xt-8-17","ca-xt-8-18","ca-xt-8-19","ca-xt-8-20","ca-xt-8-21","ca-xt-8-22","ca-xt-8-23","ca-xt-8-24","ca-mid-2","ca-mid-3","ca-mid-5","ca-mid-7","ca-mid-8","ca-mid-9","ca-mid-10","ca-mid-11","ca-mid-12","ca-mid-13","ca-mid-15","ca-mid-16","ca-mid-21","ca-mid-22","ca-mid-25","ca-mid-26","ca-mid-27","ca-mid-28","ca-mid-29","ca-mid-30","ca-mid-31"]}],"totalQs":181}}},"questions":[],"knowledge":[],"guides":[]}</script>
 <script>
 (function () {
   'use strict';
@@ -1629,6 +1679,7 @@
   const elKpScroll = $('kpScroll');
   const elRadarView = $('radarView');
   const elFilterBar = $('filterBar');
+  const elSprintBar = $('sprintBar');
   const elLockBanner = $('lockBanner');
   const elMockWrap = $('mockWrap');
   const elMobileBackdrop = $('mobileBackdrop');
@@ -1869,9 +1920,58 @@
     const showLock = Boolean(UI.lockFilter && (UI.mode === 'reverse' || UI.mode === 'recite'));
     elLockBanner.hidden = !showLock;
     if (showLock) {
-      $('lockBannerText').innerHTML = `🎯 <strong>专项连刷锁定</strong>：${UI.lockFilter.label}（共 ${UI.queue.length} 题）`;
+      const doneInLock = UI.lockFilter.ids.filter(id => STORE.mastery[id] === 'mastered').length;
+      const unmInLock = UI.lockFilter.ids.length - doneInLock;
+      $('lockBannerText').innerHTML = `🎯 <strong>专题专刷锁定</strong>：${UI.lockFilter.label}（已斩杀 ${doneInLock}/${UI.queue.length} 题）`;
       $('btnBackToGuide').hidden = !UI.lockFilter.returnGuideId;
+      $('btnLockUnmastered').hidden = !(doneInLock > 0 && unmInLock > 0);
     }
+    renderSprintBar();
+  }
+
+  function courseSprints(course) {
+    return (DATA.meta.courses[course] && DATA.meta.courses[course].sprints) || [];
+  }
+
+  function openSprint(sprint, returnGuideId) {
+    if (!sprint || !sprint.ids || !sprint.ids.length) {
+      showToast('该专题暂无题目');
+      return;
+    }
+    if (!returnGuideId && UI.lockFilter && UI.lockFilter.sprintId === sprint.id) {
+      UI.lockFilter = null;
+      rebuildQueue();
+      resetCardStateForCurrent();
+      renderAll();
+      showToast('已退出专题专刷，恢复常规队列');
+      return;
+    }
+    const validIds = sprint.ids.filter(id => Boolean(Q_MAP[id]));
+    const firstUnm = validIds.find(id => STORE.mastery[id] !== 'mastered') || validIds[0];
+    const keepCurrentStudyMode = (UI.mode === 'reverse' || UI.mode === 'recite');
+    lockOntoCustom(sprint.label, validIds, returnGuideId || null, firstUnm, sprint.id, keepCurrentStudyMode);
+  }
+
+  function renderSprintBar() {
+    if (!elSprintBar) return;
+    const show = (UI.mode === 'reverse' || UI.mode === 'recite') && !UI.mock;
+    const sprints = courseSprints(UI.course);
+    elSprintBar.hidden = !show || !sprints.length;
+    if (elSprintBar.hidden) return;
+    const activeSid = (UI.lockFilter && UI.lockFilter.sprintId) || '';
+    elSprintBar.innerHTML =
+      '<span class="sprint-bar-lbl">⚡ 专题专刷:</span>' +
+      sprints.map(sp => {
+        const done = sp.ids.filter(id => STORE.mastery[id] === 'mastered').length;
+        const isAct = activeSid === sp.id;
+        return `<button type="button" class="sprint-chip" data-sprint-id="${sp.id}" aria-pressed="${isAct}" title="${sp.desc || ''}">${sp.label} <span class="sp-cnt">${done}/${sp.ids.length}</span></button>`;
+      }).join('');
+    elSprintBar.querySelectorAll('[data-sprint-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sp = sprints.find(x => x.id === btn.dataset.sprintId);
+        if (sp) openSprint(sp, null);
+      });
+    });
   }
 
   // ==================== STANDALONE KNOWLEDGE GUIDE MODE (📚 知识精讲) ====================
@@ -2038,6 +2138,33 @@
       </div>
     `;
 
+    if (activeGuide.chapter === 0) {
+      const sprints = courseSprints(UI.course);
+      if (sprints.length) {
+        mainHtml += `
+          <article class="guide-card">
+            <div class="guide-card-head">
+              <h2>🚀 考前专题一键专刷（大题 / 单选 / 填空 / 判断直达）</h2>
+            </div>
+            <div class="guide-card-body">
+              <div class="sprint-grid">
+                ${sprints.map(sp => {
+                  const done = sp.ids.filter(id => STORE.mastery[id] === 'mastered').length;
+                  return `
+                    <button type="button" class="sprint-card-btn" data-guide-sprint="${sp.id}">
+                      <div class="sprint-card-top">
+                        <span class="sprint-card-title">${sp.label}</span>
+                        <span class="sprint-card-stat">${done}/${sp.ids.length} 题</span>
+                      </div>
+                      <div class="sprint-card-desc">${sp.desc || ''}</div>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+          </article>`;
+      }
+    }
+
     if (activeGuide.introHtml) {
       mainHtml += `
         <article class="guide-card">
@@ -2144,6 +2271,13 @@
         else STORE.readKps[kpid] = true;
         saveStore();
         renderGuideMode();
+      });
+    });
+
+    mainEl.querySelectorAll('[data-guide-sprint]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sp = courseSprints(UI.course).find(x => x.id === btn.dataset.guideSprint);
+        if (sp) openSprint(sp, activeGuide.id);
       });
     });
 
@@ -2619,14 +2753,16 @@
     lockOntoCustom(`${kp.chapterLabel} · ${kp.shortTitle}`, visibleKpQIds(kp, UI.hideLow), null, targetQid);
   }
 
-  function lockOntoCustom(label, ids, returnGuideId, startQid) {
+  function lockOntoCustom(label, ids, returnGuideId, startQid, sprintId, keepMode) {
     if (!ids || !ids.length) { showToast('当前范围暂无题目'); return; }
-    UI.lockFilter = { label, ids: ids.slice(), returnGuideId: returnGuideId || null };
-    switchMode('reverse');
+    UI.lockFilter = { label, ids: ids.slice(), returnGuideId: returnGuideId || null, sprintId: sprintId || null };
+    if (!keepMode || (UI.mode !== 'reverse' && UI.mode !== 'recite')) {
+      switchMode('reverse');
+    }
     rebuildQueue(startQid || ids[0]);
     resetCardStateForCurrent();
     renderAll();
-    showToast(`已锁定专项题簇：共 ${ids.length} 题`);
+    showToast(`已开启专题专刷：${label}（共 ${ids.length} 题）`);
   }
 
   function lockOntoKnowledge(kpId, onlyUnmastered, returnGuideId) {
@@ -3058,6 +3194,20 @@
     showToast(UI.autoReveal ? '👁️ 背题直显已开启：每题自动展示答案与解析' : '已切换回自测模式');
   });
 
+  $('btnLockUnmastered').addEventListener('click', () => {
+    if (!UI.lockFilter) return;
+    const rem = UI.lockFilter.ids.filter(id => STORE.mastery[id] !== 'mastered');
+    if (!rem.length) { showToast('🎉 本专题已全部斩杀！'); return; }
+    UI.lockFilter = {
+      ...UI.lockFilter,
+      label: UI.lockFilter.label.replace(/（仅未斩杀）$/, '') + '（仅未斩杀）',
+      ids: rem,
+    };
+    rebuildQueue(rem[0]);
+    resetCardStateForCurrent();
+    renderAll();
+    showToast(`已筛选出剩余未斩杀 ${rem.length} 题`);
+  });
   $('btnBackToGuide').addEventListener('click', () => {
     const gId = UI.lockFilter && UI.lockFilter.returnGuideId;
     UI.lockFilter = null;
